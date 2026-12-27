@@ -1,0 +1,106 @@
+{
+  "format": "counterfoil/1",
+  "network": "local Anvil",
+  "chainId": 31337,
+  "asset": "MockUSDC",
+  "taskId": "1",
+  "dryRunUnchanged": true,
+  "parties": {
+    "poster": "0x52e1a8501873F95C0F48526fD739DF8d92A58e60",
+    "worker": "0x3cF45C885D3b5994380dbC7206842647c223F330",
+    "treasury": "0xA0FdcA6f28a88f05B64f9553d8fFE1F5ad740190",
+    "arbiter": "0xDDAd4b0e778733CF8E1291C6004bC798BA2F5F1E",
+    "escrow": "0xcb89529c76670ff169460f6ded3d51459ac03d2f",
+    "usdc": "0x9d2ffe91e66d535123b670b268850ebb0ed08d46"
+  },
+  "gross": "3250007",
+  "fee": "16250",
+  "net": "3233757",
+  "bps": 50,
+  "spec": "Reconcile the ferry kiosk. Deduplicate by ticket and reject conflicting amounts.\nReturn compact JSON with keys count and cents, in that order.\nticket,cents\nL-01,845\nL-02,1200\nL-01,845\nL-03,-150\nL-04,99\nL-02,1200",
+  "result": "{\"count\":4,\"cents\":1994}",
+  "specHash": "0x4fb439fffeea0431b6cee43f540248c3322281079fa7e89442ada397f5c16c2b",
+  "resultHash": "0xb8b298d043d7190286208e10b9c8f3f6de01c0df2f2621f78f37388183fc3a16",
+  "steps": [
+    {
+      "state": "Open",
+      "tool": "sic_post_task",
+      "actor": "poster",
+      "event": "TaskPosted",
+      "tx": "0xe50ad02fcfbe8e0be6c83da77be19edacbe1f1e28af971ea342cf6c7587a2ed6",
+      "block": "7",
+      "locked": "3250007"
+    },
+    {
+      "state": "Assigned",
+      "tool": "sic_claim",
+      "actor": "worker",
+      "event": "TaskClaimed",
+      "tx": "0x288ab82cc0c15ea8b9b0fedcbdcfac4e8f6c65102ae14b8d52b73ff0ac94ecbd",
+      "block": "8",
+      "locked": "3250007"
+    },
+    {
+      "state": "Submitted",
+      "tool": "sic_submit",
+      "actor": "worker",
+      "event": "ResultSubmitted",
+      "tx": "0x9e69cba827e42b0972675489a533ea80bb7350495cdc7310da6db359535cecd1",
+      "block": "9",
+      "locked": "3250007"
+    },
+    {
+      "state": "Accepted",
+      "tool": "sic_accept",
+      "actor": "poster",
+      "event": "TaskAccepted",
+      "tx": "0xd6669a14278e09d7e3dc514e2e788b208c8528d6f02c3f0647e124d8edf5aa90",
+      "block": "10",
+      "locked": "0"
+    }
+  ],
+  "funding": {
+    "from": "0x52e1a8501873F95C0F48526fD739DF8d92A58e60",
+    "to": "0xCb89529C76670fF169460f6deD3d51459Ac03D2F",
+    "units": "3250007"
+  },
+  "payments": [
+    {
+      "from": "0xCb89529C76670fF169460f6deD3d51459Ac03D2F",
+      "to": "0x3cF45C885D3b5994380dbC7206842647c223F330",
+      "units": "3233757"
+    },
+    {
+      "from": "0xCb89529C76670fF169460f6deD3d51459Ac03D2F",
+      "to": "0xA0FdcA6f28a88f05B64f9553d8fFE1F5ad740190",
+      "units": "16250"
+    }
+  ],
+  "accepted": {
+    "taskId": "1",
+    "worker": "0x3cF45C885D3b5994380dbC7206842647c223F330",
+    "workerNet": "3233757",
+    "fee": "16250"
+  },
+  "before": {
+    "poster": "10000000000",
+    "worker": "0",
+    "treasury": "0",
+    "escrow": "0",
+    "allowance": "0"
+  },
+  "funded": {
+    "poster": "9996749993",
+    "worker": "0",
+    "treasury": "0",
+    "escrow": "3250007",
+    "allowance": "0"
+  },
+  "after": {
+    "poster": "9996749993",
+    "worker": "3233757",
+    "treasury": "16250",
+    "escrow": "0",
+    "allowance": "0"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterfoil · Local SIC receipt</title>
+  <style>/* style */</style>
+</head>
+<body>
+<p id="loading" role="status">Waiting for a local receipt…</p>
+<main hidden>
+  <header>
+    <div class="brand">
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M1 3h30v8H13l-5 5 5 5h18v8H1z"/>
+        <path fill="#e45726" d="M16 13h15v6H16l-3-3z"/>
+      </svg>
+      Counterfoil
+    </div>
+    <span class="chain"><i></i> Local Anvil <b>31337</b></span>
+  </header>
+  <article>
+    <div class="hero">
+      <div class="summary">
+        <p class="label"><span id="task"></span> &nbsp;/&nbsp; Ferry kiosk</p>
+        <h1 id="headline">Worker received</h1>
+        <div class="total"><strong id="value"></strong><span>MockUSDC</span></div>
+      </div>
+      <svg class="ferry" viewBox="0 0 280 160" role="img" aria-label="Two-deck passenger ferry crossing at sunset">
+        <defs>
+          <pattern id="etch" patternUnits="userSpaceOnUse" width="3" height="3">
+            <path d="M0 0h3" stroke="#f58b56" stroke-width="2"/>
+          </pattern>
+          <path id="window" d="M0 0h10v10H0z"/>
+          <path id="wake" d="M0 0q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+        </defs>
+        <circle cx="195" cy="72" r="60" fill="url(#etch)"/>
+        <path d="M2 112h32l28-9 25 8 22-5 28 5h66l22-14 21 6 32-9v20H2" fill="#d5e2dc"/>
+        <g stroke="#14394b" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M31 37q5-1 8 4 2-6 9-8m2-9q4 0 7 4 3-5 7-5m9 15q5 0 7 4 2-5 8-5"/>
+          <path d="M143 55V17m-8 13h15m-46 43V45m60 28V47"/>
+          <path d="M143 17h20l-6 5 6 4h-20" fill="#e45726" stroke="none"/>
+          <path fill="#fffcf0" d="M102 72l13-22h51l13 22z"/>
+          <path fill="#14394b" d="M113 66l5-11h13v11zm23 0V55h13v11zm18 0V55h9l6 11z"/>
+          <path fill="#e45726" d="M79 78l-7-27h17l9 27"/>
+          <path d="M74 58h16M69 51h21" stroke-width="4"/>
+          <path fill="#fffcf0" d="M48 101V77h147l10 24"/>
+          <path stroke-width="5" d="M44 74h151"/>
+          <g fill="#14394b" stroke="none" transform="translate(57 82)">
+            <use href="#window"/><use href="#window" x="16"/><use href="#window" x="32"/>
+            <use href="#window" x="48"/><use href="#window" x="64"/><use href="#window" x="80"/>
+            <use href="#window" x="96"/><use href="#window" x="112"/><use href="#window" x="128"/>
+          </g>
+          <path d="M19 103h205V91h-24M28 97h20m-18 6v-9m10 1v7"/>
+          <path fill="#14394b" d="M16 101h176l47-6-15 23-18 11H35z"/>
+          <path d="M26 113h200" stroke="#f9e9ca" stroke-width="3"/>
+          <path d="M32 122h181" stroke="#e45726" stroke-width="5"/>
+          <circle cx="209" cy="105" r="2" fill="#f9e9ca" stroke="none"/>
+          <path stroke="#fffcf0" stroke-width="5" d="M14 130h224"/>
+          <use href="#wake" x="3" y="130"/><use href="#wake" x="131" y="130"/>
+          <use href="#wake" x="56" y="141" stroke="#78969b"/>
+          <path d="M205 140q8-5 16 0t16 0m-118 10q8-5 16 0t16 0" stroke="#78969b"/>
+        </g>
+      </svg>
+    </div>
+    <div id="stages" role="group" aria-label="Review task history"></div>
+    <section aria-label="Stage detail">
+      <div class="chapter"><span id="stepName"></span><span id="block"></span></div>
+      <p id="summary" aria-live="polite"></p>
+    </section>
+    <nav aria-label="Receipt detail">
+      <button type="button" data-tab="money" aria-pressed="true">Balances</button>
+      <button type="button" data-tab="work" aria-pressed="false">Delivery</button>
+      <button type="button" data-tab="proof" aria-pressed="false">Evidence</button>
+    </nav>
+    <div id="pane"></div>
+    <footer><span id="source"></span><span>No monetary value</span></footer>
+  </article>
+</main>
+<script type="application/json" id="data"><!-- payload --></script>
+<script>/* entry */</script>
+</body>
+</html>

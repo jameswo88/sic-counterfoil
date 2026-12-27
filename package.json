@@ -1,0 +1,32 @@
+{
+  "name": "sic-counterfoil",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Inspect an SIC escrow in an MCP app. Reproduce one payment between two agents on a fresh local Anvil.",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "replay": "node scripts/replay.mjs",
+    "demo": "node scripts/demo.mjs --local-writes",
+    "reproduce": "npm ci --ignore-scripts --no-audit --no-fund && npm run demo",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "esbuild": "0.27.4",
+    "sic-escrow-mcp": "0.1.0",
+    "viem": "2.58.15",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@openzeppelin/contracts": "5.3.0",
+    "solc": "0.8.26"
+  }
+}
